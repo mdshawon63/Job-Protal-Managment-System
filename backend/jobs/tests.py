@@ -1,11 +1,26 @@
 from datetime import date, timedelta
 
+from django.core.management import call_command
 from django.urls import reverse
+from django.test import TestCase
 from rest_framework.test import APITestCase
 
 from accounts.models import User
 from companies.models import Company
 from jobs.models import Job
+
+
+class SeedDemoJobsTests(TestCase):
+    def test_seed_command_is_idempotent(self):
+        call_command("seed_demo_jobs", verbosity=0)
+        call_command("seed_demo_jobs", verbosity=0)
+
+        demo_jobs = Job.objects.filter(title__startswith="Demo ")
+        self.assertEqual(demo_jobs.count(), 4)
+        self.assertEqual(
+            demo_jobs.filter(status=Job.Status.PUBLISHED).count(),
+            4,
+        )
 
 
 class PublicJobListingTests(APITestCase):
