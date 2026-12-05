@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://your-api.onrender.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://job-protal-managment-system.onrender.com/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
