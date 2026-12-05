@@ -1,4 +1,6 @@
-const API_ROOT = "/api";
+const API_ROOT = import.meta.env.VITE_API_URL
+  ? `${import.meta.env.VITE_API_URL}/api`
+  : "/api";
 
 async function request(path, options = {}) {
   const token = localStorage.getItem("jobsphere.access");
