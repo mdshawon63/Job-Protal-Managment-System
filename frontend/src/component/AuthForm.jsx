@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowRight, BriefcaseBusiness } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { register, signIn as requestSignIn } from "../api.js";
 import { useAuth } from "./AuthContext.jsx";
@@ -19,6 +20,7 @@ export default function AuthForm({ mode }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const { signIn } = useAuth();
+  const reduceMotion = useReducedMotion();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -45,7 +47,12 @@ export default function AuthForm({ mode }) {
 
   return (
     <section className="mx-auto flex min-h-[72vh] max-w-[1240px] items-center justify-center px-5 py-12">
-      <div className="w-full max-w-[480px] rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9">
+      <motion.div
+        className="w-full max-w-[480px] rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9"
+        initial={reduceMotion ? false : { opacity: 0, y: 16, scale: 0.985 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: reduceMotion ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
+      >
         <span className="grid h-11 w-11 place-items-center rounded-xl bg-indigo-50 text-indigo-600"><BriefcaseBusiness size={20} /></span>
         <h1 className="mt-4 text-2xl font-extrabold tracking-tight">{isRegister ? "Find your next chapter" : "Welcome back"}</h1>
         <p className="mt-1 text-sm text-slate-500">{isRegister ? "Create your free JobSphere account." : "Sign in to pick up where you left off."}</p>
@@ -76,7 +83,7 @@ export default function AuthForm({ mode }) {
           {isRegister ? "Already have an account?" : "New to JobSphere?"}{" "}
           <Link to={isRegister ? "/login" : "/register"} className="font-bold text-indigo-600 hover:underline">{isRegister ? "Sign in" : "Create an account"}</Link>
         </p>
-      </div>
+      </motion.div>
     </section>
   );
 }

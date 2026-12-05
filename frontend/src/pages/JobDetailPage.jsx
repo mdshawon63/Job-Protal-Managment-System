@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, BriefcaseBusiness, MapPin } from "lucide-react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { applyToJob, fetchJob } from "../api.js";
 import { useAuth } from "../component/AuthContext.jsx";
+import Reveal from "../component/Reveal.jsx";
 
 const typeLabels = {
   full_time: "Full-time",
@@ -71,7 +72,8 @@ export default function JobDetailPage() {
     <section className="mx-auto min-h-[70vh] max-w-[1040px] px-5 py-10 lg:px-8 lg:py-14">
       <Link to="/jobs" className="inline-flex items-center gap-2 text-sm font-bold text-indigo-600"><ArrowLeft size={16} /> Back to jobs</Link>
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_340px]">
-        <article className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-9">
+        <Reveal>
+          <article className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-9">
           <div className="flex items-start gap-4">
             <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-indigo-50 text-indigo-600"><BriefcaseBusiness size={23} /></span>
             <div><p className="text-xs font-extrabold tracking-widest text-indigo-600">OPEN POSITION</p><h1 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">{job.title}</h1><p className="mt-2 text-sm font-semibold text-slate-500">{job.company_name || "Great company"}</p></div>
@@ -85,8 +87,10 @@ export default function JobDetailPage() {
           {job.responsibilities && <JobDescription title="What you’ll do" content={job.responsibilities} />}
           {job.requirements && <JobDescription title="What you bring" content={job.requirements} />}
           {job.skills && <JobDescription title="Skills" content={job.skills} />}
-        </article>
-        <aside className="rounded-3xl border border-slate-200 bg-white p-6">
+          </article>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <aside className="rounded-3xl border border-slate-200 bg-white p-6">
           <h2 className="text-lg font-extrabold">Interested in this role?</h2>
           <p className="mt-2 text-sm leading-6 text-slate-500">Send your application to the hiring team.</p>
           <form onSubmit={submitApplication} className="mt-5">
@@ -98,7 +102,8 @@ export default function JobDetailPage() {
               {applying ? "Sending..." : "Apply for this job"} <ArrowRight size={16} />
             </button>
           </form>
-        </aside>
+          </aside>
+        </Reveal>
       </div>
     </section>
   );

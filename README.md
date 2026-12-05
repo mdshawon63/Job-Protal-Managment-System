@@ -4,7 +4,7 @@ JobSphere is a full-stack job search and recruitment platform. Candidates can di
 
 ## Stack
 
-- **Frontend:** React, Vite, Tailwind CSS
+- **Frontend:** React, Vite, Tailwind CSS, Framer Motion
 - **Backend:** Django, Django REST Framework, Simple JWT
 - **Database:** PostgreSQL
 
