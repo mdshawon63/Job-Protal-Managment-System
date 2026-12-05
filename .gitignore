@@ -3,3 +3,10 @@ venv/
 env/
 staticfiles/
 .env
+node_modules/
+frontend/dist/
+__pycache__/
+*.py[cod]
+*.sqlite3
+media/
+.DS_Store
