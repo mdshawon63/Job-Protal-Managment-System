@@ -11,7 +11,7 @@ JobSphere is a full-stack job search and recruitment platform. Candidates can di
 ## Project layout
 
 ```text
-backend/     Django project, API apps, templates, and static assets
+backend/     Django API, PostgreSQL integration, and Django admin
 frontend/
   src/App.jsx       React Router route definitions
   src/pages/        Home, jobs, job details, login, and registration pages
@@ -44,7 +44,7 @@ frontend/
 
 5. Open the Vite URL shown in the terminal (normally `http://localhost:5173`). Vite proxies `/api` requests to Django at `http://127.0.0.1:8000`.
 
-The browsable API is available at `http://127.0.0.1:8000/api/docs/`. The public job search shows published jobs; sign in or create an account to apply. Registration supports candidate and recruiter accounts. Admin accounts must be created through Django's administration tools.
+The browsable API is available at `http://127.0.0.1:8000/api/docs/`. The React app fetches the published jobs API; sign in or create an account to apply. Registration supports candidate and recruiter accounts. Admin accounts must be created through Django's administration tools. Django serves the API and admin only; the user-facing interface lives in `frontend/`.
 
 ## API overview
 

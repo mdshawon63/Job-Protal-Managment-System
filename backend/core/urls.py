@@ -11,72 +11,8 @@ from drf_spectacular.views import (
 
 from rest_framework_simplejwt.views import TokenRefreshView
 
-from .views import (
-    home,
-    login_page,
-    register_page,
-    candidate_dashboard,
-    recruiter_dashboard,
-    job_list,
-    job_detail,
-    notifications_page,
-)
-
-
 urlpatterns = [
-
-    path(
-        "",
-        home,
-        name="home",
-    ),
-
-    path(
-        "admin/",
-        admin.site.urls,
-    ),
-
-    path(
-        "login/",
-        login_page,
-        name="login",
-    ),
-
-    path(
-        "register/",
-        register_page,
-        name="register",
-    ),
-
-    path(
-        "candidate/dashboard/",
-        candidate_dashboard,
-        name="candidate-dashboard",
-    ),
-
-    path(
-        "recruiter/dashboard/",
-        recruiter_dashboard,
-        name="recruiter-dashboard",
-    ),
-
-    path(
-        "jobs/",
-        job_list,
-        name="job-list",
-    ),
-
-    path(
-        "jobs/<int:pk>/",
-        job_detail,
-        name="job-detail",
-    ),
-
-    path(
-        "notifications/",
-        notifications_page,
-        name="notifications",
-    ),
+    path("admin/", admin.site.urls),
 
     path(
         "api/token/",
