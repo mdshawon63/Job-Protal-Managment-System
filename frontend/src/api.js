@@ -30,6 +30,10 @@ export async function fetchJobs(filters = {}) {
   return request(`/jobs/${query ? `?${query}` : ""}`);
 }
 
+export async function fetchJob(jobId) {
+  return request(`/jobs/${jobId}/`);
+}
+
 export async function signIn(username, password) {
   return request("/token/", {
     method: "POST",

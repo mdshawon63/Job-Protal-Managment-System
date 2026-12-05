@@ -184,9 +184,7 @@ class JobDetailView(
 
     def get_permissions(self):
         if self.request.method == "GET":
-            if not self.request.user.is_authenticated:
-                return [AllowAny()]
-            return [IsCandidate()]
+            return [AllowAny()]
 
         return [IsRecruiterOrAdmin()]
 

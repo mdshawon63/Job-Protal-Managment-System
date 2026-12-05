@@ -12,7 +12,10 @@ JobSphere is a full-stack job search and recruitment platform. Candidates can di
 
 ```text
 backend/     Django project, API apps, templates, and static assets
-frontend/    React + Vite application
+frontend/
+  src/App.jsx       React Router route definitions
+  src/pages/        Home, jobs, job details, login, and registration pages
+  src/component/    Shared layout, job, search, and authentication components
 .env.example Local backend configuration template
 ```
 

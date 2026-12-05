@@ -15,6 +15,7 @@ class PublicJobListingTests(APITestCase):
             password="test-password-123",
             role=User.Role.RECRUITER,
         )
+        self.recruiter = recruiter
         company = Company.objects.create(
             owner=recruiter,
             name="Northstar",
@@ -56,6 +57,16 @@ class PublicJobListingTests(APITestCase):
         self.assertEqual(response.data["results"][0]["id"], self.published_job.id)
 
     def test_anonymous_users_can_view_published_job_details(self):
+        response = self.client.get(
+            reverse("job-detail", kwargs={"pk": self.published_job.pk})
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["title"], "Product Designer")
+
+    def test_recruiter_can_view_their_own_job_details(self):
+        self.client.force_authenticate(user=self.recruiter)
+
         response = self.client.get(
             reverse("job-detail", kwargs={"pk": self.published_job.pk})
         )
