@@ -29,6 +29,9 @@ class JobListCreateView(generics.ListCreateAPIView):
     pagination_class = JobPagination
 
     def get_permissions(self):
+        if self.request.method == "OPTIONS":
+            return [AllowAny()]
+
         if self.request.method == "GET" and not self.request.user.is_authenticated:
             return [AllowAny()]
 
@@ -183,7 +186,7 @@ class JobDetailView(
     serializer_class = JobSerializer
 
     def get_permissions(self):
-        if self.request.method == "GET":
+        if self.request.method in ("GET", "OPTIONS"):
             return [AllowAny()]
 
         return [IsRecruiterOrAdmin()]

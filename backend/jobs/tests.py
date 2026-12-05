@@ -56,6 +56,14 @@ class PublicJobListingTests(APITestCase):
         self.assertEqual(response.data["count"], 1)
         self.assertEqual(response.data["results"][0]["id"], self.published_job.id)
 
+    def test_anonymous_browsable_job_listing_does_not_error(self):
+        response = self.client.get(
+            reverse("job-list-create"),
+            HTTP_ACCEPT="text/html",
+        )
+
+        self.assertEqual(response.status_code, 200)
+
     def test_anonymous_users_can_view_published_job_details(self):
         response = self.client.get(
             reverse("job-detail", kwargs={"pk": self.published_job.pk})
@@ -63,6 +71,14 @@ class PublicJobListingTests(APITestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data["title"], "Product Designer")
+
+    def test_anonymous_browsable_job_details_do_not_error(self):
+        response = self.client.get(
+            reverse("job-detail", kwargs={"pk": self.published_job.pk}),
+            HTTP_ACCEPT="text/html",
+        )
+
+        self.assertEqual(response.status_code, 200)
 
     def test_recruiter_can_view_their_own_job_details(self):
         self.client.force_authenticate(user=self.recruiter)
