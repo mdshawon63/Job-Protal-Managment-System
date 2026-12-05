@@ -1,0 +1,458 @@
+[
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$mazjLuDCCBtraoECE4F5XY$Ou3uKavF9YBzawZd+l6qD0k+2DWI3wde1iSQbpaDsJI=",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "hera",
+    "first_name": "",
+    "last_name": "",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-10-04T15:50:35.806Z",
+    "email": "hera63@gmail.com",
+    "role": "candidate",
+    "phone": "",
+    "profile_picture": "",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "fields": {
+    "password": "!7lLx3cmmG1pBcmOlmz0S1a4AIbQlFoDo2jgMdPHY",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "jobsphere_demo_recruiter",
+    "first_name": "JobSphere",
+    "last_name": "Demo Recruiter",
+    "is_staff": false,
+    "is_active": false,
+    "date_joined": "2026-12-05T16:05:49.392Z",
+    "email": "recruiter@jobsphere-demo.example",
+    "role": "recruiter",
+    "phone": "",
+    "profile_picture": "",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "companies.company",
+  "pk": 1,
+  "fields": {
+    "owner": [
+      "jobsphere_demo_recruiter"
+    ],
+    "name": "JobSphere Demo Studio",
+    "logo": "",
+    "description": "Demo company for local development listings.",
+    "website": "",
+    "email": "studio@jobsphere-demo.example",
+    "phone": "",
+    "location": "Dhaka",
+    "industry": "Technology",
+    "employee_count": null,
+    "founded_year": null,
+    "is_verified": false,
+    "created_at": "2026-12-05T16:05:49.440Z",
+    "updated_at": "2026-12-05T16:05:49.440Z"
+  }
+},
+{
+  "model": "companies.company",
+  "pk": 2,
+  "fields": {
+    "owner": [
+      "jobsphere_demo_recruiter"
+    ],
+    "name": "JobSphere Demo Analytics",
+    "logo": "",
+    "description": "Demo company for local development listings.",
+    "website": "",
+    "email": "analytics@jobsphere-demo.example",
+    "phone": "",
+    "location": "Chattogram",
+    "industry": "Data and Analytics",
+    "employee_count": null,
+    "founded_year": null,
+    "is_verified": false,
+    "created_at": "2026-12-05T16:05:49.440Z",
+    "updated_at": "2026-12-05T16:05:49.440Z"
+  }
+},
+{
+  "model": "companies.company",
+  "pk": 3,
+  "fields": {
+    "owner": [
+      "jobsphere_demo_recruiter"
+    ],
+    "name": "JobSphere Demo Commerce",
+    "logo": "",
+    "description": "Demo company for local development listings.",
+    "website": "",
+    "email": "commerce@jobsphere-demo.example",
+    "phone": "",
+    "location": "Dhaka",
+    "industry": "E-commerce",
+    "employee_count": null,
+    "founded_year": null,
+    "is_verified": false,
+    "created_at": "2026-12-05T16:05:49.454Z",
+    "updated_at": "2026-12-05T16:05:49.454Z"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 1,
+  "fields": {
+    "company": 1,
+    "posted_by": [
+      "jobsphere_demo_recruiter"
+    ],
+    "title": "Demo React Developer",
+    "description": "Demo listing for local development. Build and improve accessible React interfaces.",
+    "requirements": "JavaScript, React, and an understanding of responsive web design.",
+    "responsibilities": "Build reusable UI components and collaborate with the product team.",
+    "location": "Dhaka",
+    "job_type": "full_time",
+    "experience_level": "entry",
+    "salary_min": "35000.00",
+    "salary_max": "55000.00",
+    "skills": "React, JavaScript, CSS, Git",
+    "application_deadline": "2027-02-03",
+    "status": "published",
+    "is_featured": true,
+    "created_at": "2026-12-05T16:05:49.454Z",
+    "updated_at": "2026-12-05T16:05:49.454Z"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 2,
+  "fields": {
+    "company": 1,
+    "posted_by": [
+      "jobsphere_demo_recruiter"
+    ],
+    "title": "Demo Product Designer",
+    "description": "Demo listing for local development. Help shape clear and useful digital products.",
+    "requirements": "Experience with product design workflows and prototyping tools.",
+    "responsibilities": "Create user flows, prototypes, and polished product interfaces.",
+    "location": "Remote",
+    "job_type": "remote",
+    "experience_level": "mid",
+    "salary_min": "50000.00",
+    "salary_max": "75000.00",
+    "skills": "Product design, Figma, prototyping, user research",
+    "application_deadline": "2027-02-03",
+    "status": "published",
+    "is_featured": true,
+    "created_at": "2026-12-05T16:05:49.475Z",
+    "updated_at": "2026-12-05T16:05:49.475Z"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 3,
+  "fields": {
+    "company": 2,
+    "posted_by": [
+      "jobsphere_demo_recruiter"
+    ],
+    "title": "Demo Data Analyst",
+    "description": "Demo listing for local development. Turn sample business data into useful insights.",
+    "requirements": "SQL, spreadsheet skills, and clear written communication.",
+    "responsibilities": "Prepare reports, validate data, and share findings with stakeholders.",
+    "location": "Chattogram",
+    "job_type": "full_time",
+    "experience_level": "entry",
+    "salary_min": "30000.00",
+    "salary_max": "48000.00",
+    "skills": "SQL, Python, spreadsheets, data visualization",
+    "application_deadline": "2027-02-03",
+    "status": "published",
+    "is_featured": false,
+    "created_at": "2026-12-05T16:05:49.475Z",
+    "updated_at": "2026-12-05T16:05:49.475Z"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 4,
+  "fields": {
+    "company": 3,
+    "posted_by": [
+      "jobsphere_demo_recruiter"
+    ],
+    "title": "Demo Digital Marketing Associate",
+    "description": "Demo listing for local development. Support campaigns for a sample online store.",
+    "requirements": "Interest in digital marketing, analytics, and content planning.",
+    "responsibilities": "Assist with campaign setup, reporting, and content calendars.",
+    "location": "Dhaka",
+    "job_type": "full_time",
+    "experience_level": "entry",
+    "salary_min": "28000.00",
+    "salary_max": "42000.00",
+    "skills": "Digital marketing, content, analytics, communication",
+    "application_deadline": "2027-02-03",
+    "status": "published",
+    "is_featured": false,
+    "created_at": "2026-12-05T16:05:49.485Z",
+    "updated_at": "2026-12-05T16:05:49.485Z"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 5,
+  "fields": {
+    "company": 1,
+    "posted_by": [
+      "jobsphere_demo_recruiter"
+    ],
+    "title": "Demo Python Backend Developer",
+    "description": "Demo listing for local development. Build dependable APIs for a sample product.",
+    "requirements": "Python, Django, PostgreSQL, and REST API experience.",
+    "responsibilities": "Develop API endpoints, improve data access, and write maintainable backend code.",
+    "location": "Dhaka",
+    "job_type": "full_time",
+    "experience_level": "mid",
+    "salary_min": "60000.00",
+    "salary_max": "90000.00",
+    "skills": "Python, Django, PostgreSQL, REST APIs",
+    "application_deadline": "2027-02-03",
+    "status": "published",
+    "is_featured": false,
+    "created_at": "2026-12-05T16:11:44.026Z",
+    "updated_at": "2026-12-05T16:11:44.026Z"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 6,
+  "fields": {
+    "company": 1,
+    "posted_by": [
+      "jobsphere_demo_recruiter"
+    ],
+    "title": "Demo QA Automation Engineer",
+    "description": "Demo listing for local development. Help keep a sample web platform reliable.",
+    "requirements": "Testing fundamentals and experience with browser automation.",
+    "responsibilities": "Create test plans, automate regression checks, and report defects.",
+    "location": "Remote",
+    "job_type": "remote",
+    "experience_level": "mid",
+    "salary_min": "50000.00",
+    "salary_max": "76000.00",
+    "skills": "QA, Playwright, test automation, API testing",
+    "application_deadline": "2027-02-03",
+    "status": "published",
+    "is_featured": false,
+    "created_at": "2026-12-05T16:11:44.037Z",
+    "updated_at": "2026-12-05T16:11:44.037Z"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 7,
+  "fields": {
+    "company": 1,
+    "posted_by": [
+      "jobsphere_demo_recruiter"
+    ],
+    "title": "Demo UX Researcher",
+    "description": "Demo listing for local development. Help a sample product team understand its users.",
+    "requirements": "Research planning, interview skills, and synthesis of qualitative feedback.",
+    "responsibilities": "Conduct interviews, summarize findings, and partner with designers.",
+    "location": "Dhaka",
+    "job_type": "full_time",
+    "experience_level": "mid",
+    "salary_min": "45000.00",
+    "salary_max": "70000.00",
+    "skills": "UX research, user interviews, usability testing",
+    "application_deadline": "2027-02-03",
+    "status": "published",
+    "is_featured": false,
+    "created_at": "2026-12-05T16:11:44.037Z",
+    "updated_at": "2026-12-05T16:11:44.037Z"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 8,
+  "fields": {
+    "company": 1,
+    "posted_by": [
+      "jobsphere_demo_recruiter"
+    ],
+    "title": "Demo Frontend Development Intern",
+    "description": "Demo listing for local development. Learn frontend development on a sample product team.",
+    "requirements": "Basic HTML, CSS, JavaScript, and eagerness to learn React.",
+    "responsibilities": "Help implement UI components and verify responsive layouts.",
+    "location": "Dhaka",
+    "job_type": "internship",
+    "experience_level": "entry",
+    "salary_min": "15000.00",
+    "salary_max": "22000.00",
+    "skills": "HTML, CSS, JavaScript, React",
+    "application_deadline": "2027-02-03",
+    "status": "published",
+    "is_featured": false,
+    "created_at": "2026-12-05T16:11:44.047Z",
+    "updated_at": "2026-12-05T16:11:44.047Z"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 9,
+  "fields": {
+    "company": 2,
+    "posted_by": [
+      "jobsphere_demo_recruiter"
+    ],
+    "title": "Demo Business Intelligence Analyst",
+    "description": "Demo listing for local development. Create useful dashboards from sample business data.",
+    "requirements": "SQL, dashboarding, and clear communication of analytical results.",
+    "responsibilities": "Build reports, validate metrics, and answer stakeholder questions.",
+    "location": "Chattogram",
+    "job_type": "full_time",
+    "experience_level": "mid",
+    "salary_min": "45000.00",
+    "salary_max": "68000.00",
+    "skills": "SQL, Power BI, data modeling, analytics",
+    "application_deadline": "2027-02-03",
+    "status": "published",
+    "is_featured": false,
+    "created_at": "2026-12-05T16:11:44.052Z",
+    "updated_at": "2026-12-05T16:11:44.052Z"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 10,
+  "fields": {
+    "company": 2,
+    "posted_by": [
+      "jobsphere_demo_recruiter"
+    ],
+    "title": "Demo Junior Data Engineer",
+    "description": "Demo listing for local development. Support data pipelines for a sample analytics team.",
+    "requirements": "Python fundamentals, SQL, and basic knowledge of ETL workflows.",
+    "responsibilities": "Maintain data jobs, validate inputs, and document pipeline behavior.",
+    "location": "Remote",
+    "job_type": "remote",
+    "experience_level": "entry",
+    "salary_min": "40000.00",
+    "salary_max": "62000.00",
+    "skills": "Python, SQL, ETL, data quality",
+    "application_deadline": "2027-02-03",
+    "status": "published",
+    "is_featured": false,
+    "created_at": "2026-12-05T16:11:44.052Z",
+    "updated_at": "2026-12-05T16:11:44.052Z"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 11,
+  "fields": {
+    "company": 3,
+    "posted_by": [
+      "jobsphere_demo_recruiter"
+    ],
+    "title": "Demo Operations Coordinator",
+    "description": "Demo listing for local development. Help coordinate day-to-day sample store operations.",
+    "requirements": "Organization, attention to detail, and spreadsheet skills.",
+    "responsibilities": "Track tasks, coordinate schedules, and keep operational records current.",
+    "location": "Dhaka",
+    "job_type": "full_time",
+    "experience_level": "entry",
+    "salary_min": "28000.00",
+    "salary_max": "42000.00",
+    "skills": "Operations, coordination, spreadsheets, communication",
+    "application_deadline": "2027-02-03",
+    "status": "published",
+    "is_featured": false,
+    "created_at": "2026-12-05T16:11:44.052Z",
+    "updated_at": "2026-12-05T16:11:44.052Z"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 12,
+  "fields": {
+    "company": 3,
+    "posted_by": [
+      "jobsphere_demo_recruiter"
+    ],
+    "title": "Demo Customer Support Specialist",
+    "description": "Demo listing for local development. Help customers with a sample online storefront.",
+    "requirements": "Clear written communication and a customer-focused approach.",
+    "responsibilities": "Respond to questions, document issues, and route complex cases.",
+    "location": "Remote",
+    "job_type": "remote",
+    "experience_level": "entry",
+    "salary_min": "24000.00",
+    "salary_max": "36000.00",
+    "skills": "Customer support, communication, problem solving",
+    "application_deadline": "2027-02-03",
+    "status": "published",
+    "is_featured": false,
+    "created_at": "2026-12-05T16:11:44.068Z",
+    "updated_at": "2026-12-05T16:11:44.068Z"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 13,
+  "fields": {
+    "company": 1,
+    "posted_by": [
+      "jobsphere_demo_recruiter"
+    ],
+    "title": "Demo Mobile App Developer",
+    "description": "Demo listing for local development. Build mobile experiences for a sample service.",
+    "requirements": "Mobile development fundamentals and experience with a cross-platform framework.",
+    "responsibilities": "Implement mobile screens, connect APIs, and fix reported issues.",
+    "location": "Dhaka",
+    "job_type": "contract",
+    "experience_level": "mid",
+    "salary_min": "55000.00",
+    "salary_max": "82000.00",
+    "skills": "React Native, JavaScript, REST APIs, mobile UI",
+    "application_deadline": "2027-02-03",
+    "status": "published",
+    "is_featured": false,
+    "created_at": "2026-12-05T16:11:44.074Z",
+    "updated_at": "2026-12-05T16:11:44.074Z"
+  }
+},
+{
+  "model": "jobs.job",
+  "pk": 14,
+  "fields": {
+    "company": 3,
+    "posted_by": [
+      "jobsphere_demo_recruiter"
+    ],
+    "title": "Demo Content Writer",
+    "description": "Demo listing for local development. Write clear content for a sample online brand.",
+    "requirements": "Strong writing, editing, and research skills.",
+    "responsibilities": "Draft product copy, review articles, and maintain a content calendar.",
+    "location": "Chattogram",
+    "job_type": "part_time",
+    "experience_level": "entry",
+    "salary_min": "18000.00",
+    "salary_max": "28000.00",
+    "skills": "Writing, editing, research, content planning",
+    "application_deadline": "2027-02-03",
+    "status": "published",
+    "is_featured": false,
+    "created_at": "2026-12-05T16:11:44.074Z",
+    "updated_at": "2026-12-05T16:11:44.074Z"
+  }
+}
+]
