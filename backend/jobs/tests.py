@@ -16,10 +16,10 @@ class SeedDemoJobsTests(TestCase):
         call_command("seed_demo_jobs", verbosity=0)
 
         demo_jobs = Job.objects.filter(title__startswith="Demo ")
-        self.assertEqual(demo_jobs.count(), 4)
+        self.assertEqual(demo_jobs.count(), 14)
         self.assertEqual(
             demo_jobs.filter(status=Job.Status.PUBLISHED).count(),
-            4,
+            14,
         )
 
 

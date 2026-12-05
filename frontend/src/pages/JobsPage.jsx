@@ -30,7 +30,7 @@ export default function JobsPage() {
     let active = true;
     setLoading(true);
     setError("");
-    fetchJobs(filters)
+    fetchJobs({ ...filters, page_size: 50 })
       .then((data) => {
         if (!active) return;
         setJobs(Array.isArray(data) ? data : data.results || []);

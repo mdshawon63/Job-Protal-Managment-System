@@ -57,4 +57,4 @@ The browsable API is available at `http://127.0.0.1:8000/api/docs/`. The React a
 
 Use the Django admin at `/admin/` for administrative tasks.
 
-To populate a local database with clearly labeled sample companies and jobs, run `python manage.py seed_demo_jobs` from the `backend/` directory. The command is safe to rerun and does not create an account that can sign in.
+To populate a local database with 14 clearly labeled sample jobs, run `python manage.py seed_demo_jobs` from the `backend/` directory. The command is safe to rerun and does not create an account that can sign in.
