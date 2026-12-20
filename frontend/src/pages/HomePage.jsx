@@ -63,7 +63,7 @@ export default function HomePage() {
             transition={{ duration: reduceMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50/70 px-3.5 py-2 text-xs font-bold tracking-wide text-indigo-700"><Sparkles size={14} /> YOUR NEXT CHAPTER STARTS HERE</div>
-            <h1 className="max-w-[620px] text-[44px] font-extrabold leading-[1.08] tracking-[-.045em] text-slate-950 sm:text-6xl">Find work that <span className="text-indigo-600">moves you</span> forward.</h1>
+            <h1 className="max-w-[620px] text-4xl font-extrabold leading-[1.08] tracking-[-.045em] text-slate-950 sm:text-6xl">Find work that <span className="text-indigo-600">moves you</span> forward.</h1>
             <p className="mt-6 max-w-lg text-base leading-7 text-slate-500 sm:text-lg">Discover meaningful work, meet ambitious teams, and find the role that feels like your next big step.</p>
             <div className="mt-9">
               <SearchBar values={values} onChange={(event) => setValues((current) => ({ ...current, [event.target.name]: event.target.value }))} onSubmit={searchJobs} />
@@ -112,7 +112,7 @@ export default function HomePage() {
       <section id="latest-jobs" className="mx-auto max-w-[1240px] scroll-mt-24 px-5 py-16 lg:px-8 lg:py-20">
         <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div><p className="mb-3 text-xs font-extrabold tracking-[.15em] text-indigo-600">GOOD THINGS ARE HAPPENING</p><h2 className="text-3xl font-extrabold tracking-tight sm:text-[38px]">A few roles to get you started.</h2><p className="mt-3 text-sm text-slate-500">Fresh opportunities from teams you’ll love.</p></div>
-          <button onClick={() => navigate("/jobs")} className="hidden items-center gap-2 text-sm font-bold text-indigo-600 sm:flex">View all jobs <ArrowRight size={16} /></button>
+          <button onClick={() => navigate("/jobs")} className="flex items-center gap-2 text-sm font-bold text-indigo-600">View all jobs <ArrowRight size={16} /></button>
         </Reveal>
         <JobResults jobs={jobs} loading={loading} error={error} onRetry={() => setRetry((value) => value + 1)} />
       </section>

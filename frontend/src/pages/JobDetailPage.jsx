@@ -73,10 +73,10 @@ export default function JobDetailPage() {
       <Link to="/jobs" className="inline-flex items-center gap-2 text-sm font-bold text-indigo-600"><ArrowLeft size={16} /> Back to jobs</Link>
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_340px]">
         <Reveal>
-          <article className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-9">
+          <article className="min-w-0 rounded-3xl border border-slate-200 bg-white p-6 sm:p-9">
           <div className="flex items-start gap-4">
             <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-indigo-50 text-indigo-600"><BriefcaseBusiness size={23} /></span>
-            <div><p className="text-xs font-extrabold tracking-widest text-indigo-600">OPEN POSITION</p><h1 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">{job.title}</h1><p className="mt-2 text-sm font-semibold text-slate-500">{job.company_name || "Great company"}</p></div>
+            <div className="min-w-0"><p className="text-xs font-extrabold tracking-widest text-indigo-600">OPEN POSITION</p><h1 className="mt-2 break-words text-2xl font-extrabold tracking-tight sm:text-3xl">{job.title}</h1><p className="mt-2 break-words text-sm font-semibold text-slate-500">{job.company_name || "Great company"}</p></div>
           </div>
           <div className="my-6 flex flex-wrap gap-2">
             <span className="rounded-full bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700">{typeLabels[job.job_type] || job.job_type}</span>
@@ -110,5 +110,5 @@ export default function JobDetailPage() {
 }
 
 function JobDescription({ title, content }) {
-  return <section className="mt-7 text-sm leading-7 text-slate-600"><h2 className="mb-2 text-base font-bold text-slate-900">{title}</h2><p className="whitespace-pre-line">{content}</p></section>;
+  return <section className="mt-7 text-sm leading-7 text-slate-600"><h2 className="mb-2 text-base font-bold text-slate-900">{title}</h2><p className="break-words whitespace-pre-line">{content}</p></section>;
 }

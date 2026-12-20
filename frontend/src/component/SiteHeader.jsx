@@ -24,7 +24,7 @@ export default function SiteHeader() {
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-indigo-600 text-white shadow-lg shadow-indigo-200"><BriefcaseBusiness size={19} /></span>
           <span className="text-[19px] font-extrabold tracking-tight">job<span className="text-indigo-600">sphere</span></span>
         </Link>
-        <nav className={`${mobileMenu ? "absolute inset-x-0 top-[76px] flex flex-col border-b bg-white p-5 shadow-lg" : "hidden"} gap-7 text-sm font-medium md:static md:flex md:flex-row md:border-0 md:bg-transparent md:p-0 md:shadow-none`}>
+        <nav id="primary-navigation" className={`${mobileMenu ? "absolute inset-x-0 top-[76px] flex flex-col border-b bg-white p-5 shadow-lg" : "hidden"} gap-7 text-sm font-medium md:static md:flex md:flex-row md:border-0 md:bg-transparent md:p-0 md:shadow-none`}>
           <NavLink to="/jobs" className={navClass} onClick={() => setMobileMenu(false)}>Find jobs</NavLink>
           <NavLink to="/register?role=recruiter" className={navClass} onClick={() => setMobileMenu(false)}>For employers</NavLink>
           <div className="flex items-center gap-3 md:hidden">
@@ -51,7 +51,7 @@ export default function SiteHeader() {
             </>
           )}
         </div>
-        <button className="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 md:hidden" onClick={() => setMobileMenu((open) => !open)} aria-label="Toggle menu">
+        <button className="grid h-10 w-10 place-items-center rounded-lg border border-slate-200 md:hidden" onClick={() => setMobileMenu((open) => !open)} aria-label="Toggle menu" aria-expanded={mobileMenu} aria-controls="primary-navigation">
           {mobileMenu ? <X size={19} /> : <Menu size={19} />}
         </button>
       </div>

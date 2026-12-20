@@ -59,7 +59,7 @@ export default function AuthForm({ mode }) {
         <form onSubmit={submit} className="mt-6 space-y-3">
           {isRegister && (
             <>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2">
                 <FormField name="first_name" label="First name" value={values.first_name} onChange={update} required />
                 <FormField name="last_name" label="Last name" value={values.last_name} onChange={update} required />
               </div>
@@ -74,7 +74,7 @@ export default function AuthForm({ mode }) {
           )}
           <FormField name="username" label="Username" autoComplete="username" value={values.username} onChange={update} required />
           <FormField name="password" label="Password" type="password" autoComplete={isRegister ? "new-password" : "current-password"} value={values.password} onChange={update} required minLength={8} />
-          {error && <p role="alert" className="rounded-xl bg-rose-50 px-3 py-2.5 text-sm text-rose-700">{error}</p>}
+          {error && <p role="alert" className="break-words rounded-xl bg-rose-50 px-3 py-2.5 text-sm text-rose-700">{error}</p>}
           <button disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3.5 text-sm font-bold text-white transition hover:bg-indigo-700 disabled:opacity-60">
             {busy ? "One moment..." : isRegister ? "Create account" : "Sign in"} <ArrowRight size={15} />
           </button>
